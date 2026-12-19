@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block title %}Discover bookable talent{% endblock %}
+{% block content %}
+<section class="hero"><div class="shell hero-grid"><div>
+<span class="eyebrow">🇰🇪 MADE FOR THE WAY KENYA WORKS</span>
+<h1>Whatever the talent.<br><em>Make the booking.</em></h1>
+<p>From DJs and musicians to tutors, stylists, mechanics, street vendors and every career in between. Discover someone great. Book their time.</p>
+<form action="{{ url_for('explore') }}" class="hero-search"><label class="sr-only" for="search">Find a professional</label><input id="search" name="q" placeholder="Try DJ, dancer, tutor, mechanic..." required><button class="btn btn-coral">Find talent →</button></form>
+<div class="micro"><span>✓ Any profession</span><span>✓ Local professionals</span><span>✓ Flexible booking</span></div>
+</div><div class="hero-art" aria-hidden="true"><div class="hero-card hero-card-main"><span class="art-icon">🎧</span><strong>Book the people who make it happen.</strong><span>Talent is everywhere. Now you can find it.</span></div><div class="hero-bubble bubble-one">🎤 Live performance</div><div class="hero-bubble bubble-two">⚡ Available to book</div><div class="sparkle">✳</div></div></div></section>
+<section class="shell section"><div class="section-head"><div><span class="eyebrow dark">START EXPLORING</span><h2>There’s a person for that.</h2></div><a href="{{ url_for('explore') }}" class="text-link">Browse all talent ↗</a></div>
+<div class="chip-cloud">{% for job in example_jobs %}<a href="{{ url_for('explore', q=job[:-1] if job.endswith('s') else job) }}" class="chip">{{ job }}</a>{% endfor %}<span class="chip chip-contrast">+ Your own career</span></div></section>
+<section class="section section-mist"><div class="shell"><div class="section-head"><div><span class="eyebrow dark">THE PEOPLE</span><h2>Latest professionals</h2></div></div>
+{% if pros %}<div class="cards">{% for p in pros %}{% include '_pro_card.html' %}{% endfor %}</div>{% else %}
+<div class="empty"><div class="empty-icon">✨</div><h3>Be one of the first!</h3><p>No professionals are listed yet. Create a profile for any job or career and start accepting requests.</p><a class="btn btn-dark" href="{{ url_for('signup', as_pro=1) }}">Create a professional profile</a></div>{% endif %}
+</div></section>
+<section class="shell section"><div class="steps"><div><span class="eyebrow dark">HOW IT WORKS</span><h2>Simple for everyone.</h2></div><div class="step"><b>01</b><h3>Create a profile</h3><p>Name your profession in your own words. No restrictive career categories.</p></div><div class="step"><b>02</b><h3>Add bookable offers</h3><p>Set your services, prices, session lengths and days you work.</p></div><div class="step"><b>03</b><h3>Manage requests</h3><p>Customers pick available slots. You confirm, decline or cancel in your dashboard.</p></div></div></section>
+<section class="shell"><div class="big-cta"><div><h2>Your talent has a market.</h2><p>Work solo, run a business, or do gigs on the side. List whatever you do.</p></div><a class="btn btn-coral" href="{{ url_for('signup', as_pro=1) }}">Start listing for free →</a></div></section>
+{% endblock %}

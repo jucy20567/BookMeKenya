@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}{{ title }}{% endblock %}
+{% block content %}<section class="shell section"><div class="empty"><span class="empty-icon">🧭</span><h1>{{ title }}</h1><p>{{ message }}</p><a class="btn btn-dark" href="{{ url_for('home') }}">Go home →</a></div></section>{% endblock %}

@@ -1,0 +1,48 @@
+BOOK ME KENYA v1.4 — M-PESA SANDBOX STK TEST LAB
+
+This version keeps the v1.3.1 booking marketplace and adds an ADMIN-ONLY sandbox STK test interface.
+No real payment support or automatic paid booking status. 
+For the new steps, READ MPESA_STK_SANDBOX_START_HERE.md FIRST.
+
+======================================================================
+
+BOOK ME KENYA v1.3 - EMAIL ALERTS, PRIVACY TOOLS, SANDBOX CHECK
+=============================================================
+
+YOU ALREADY USE v1.2? DO THIS:
+1. STOP the old Book Me Kenya Flask window with Ctrl+C.
+2. KEEP the old v1.2 project folder safely. Do not delete it!
+3. Extract this ZIP to a NEW folder.
+4. Double-click MIGRATE_FROM_PREVIOUS_WINDOWS.bat in this NEW folder.
+5. When asked, paste the full FOLDER path of your old v1.2 project.
+   IMPORTANT: Do not paste a .zip path. The correct folder has
+   bookme_platform.db inside it, and usually .bookme_secret.
+6. Run SETUP_AND_START_WINDOWS.bat in the NEW folder.
+7. Open http://127.0.0.1:5000 and sign in with your EXISTING account.
+8. Visit Account -> email preferences / download data, then Dashboard.
+9. For local tests, use fake names, emails, phone numbers and bookings.
+
+NO REAL M-PESA CHARGES: Payments have not been integrated into the website.
+The included sandbox checker tests API authentication only.
+
+NEW: SEND_BOOKING_NOTIFICATIONS_WINDOWS.bat
+- Creates up-to-24-hour reminders for CONFIRMED appointments.
+- In-app notifications work even without SMTP.
+- Real email delivery requires SMTP environment variables.
+- This runs ONCE when you click it; it is not a background scheduler.
+
+NEW: CHECK_MPESA_SANDBOX_WINDOWS.bat
+- Requires your own Daraja SANDBOX API credentials.
+- Tests OAuth only; DOES NOT initiate any STK push or payment.
+- Do not share API credentials in chat or screenshots.
+
+NEW: /privacy, /terms, and /account/security privacy controls.
+IMPORTANT: The privacy/terms text is a DRAFT for developers, not a
+legally approved public policy. Deletion requests need manual review.
+
+TESTS: Double-click RUN_TESTS_WINDOWS.bat (requires Flask installed).
+
+BEFORE PUBLIC LAUNCH: validate real SMTP, protect the hosting database,
+write legally reviewed privacy/terms, confirm data protection obligations,
+verify profiles and implement payment reconciliation, fraud controls,
+refunds/disputes and support. Do not take real customer data or money yet.

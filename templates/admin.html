@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Admin overview{% endblock %}
+{% block content %}
+<section class="shell section">
+  <div class="page-header">
+    <span class="eyebrow dark">PLATFORM MANAGEMENT</span>
+    <h1>Admin dashboard</h1>
+    <p>Manage suspicious professional listings and reported profiles. Verify allegations before taking action.</p>
+  </div>
+
+<section class="dash-section"><h2>Accounts (latest 100)</h2><div class="panel table-scroll"><table><thead><tr><th>User</th><th>Email</th><th>Verified</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u['name'] }}</td><td>{{ u['email'] }}</td><td>{{ 'Yes' if u['email_verified'] else 'No' }}</td>
+<td>{{ 'Suspended' if u['suspended'] else 'Active' }}{% if u['is_admin'] %} · Admin{% endif %}</td><td>
+{% if not u['is_admin'] %}<form method="post" action="{{ url_for('admin_toggle_user',uid=u['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="tiny-btn" type="submit">{{ 'Restore' if u['suspended'] else 'Suspend' }}</button></form>{% else %}Protected{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="dash-section"><h2>Recent bookings (latest 80)</h2><div class="panel table-scroll"><table><thead><tr><th>Customer</th><th>Professional</th><th>Offering</th><th>Date & time</th><th>Status</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td>{{ b['customer'] }}</td><td>{{ b['professional'] }}</td><td>{{ b['offering'] }}</td><td>{{ b['booking_date'] }} {{ b['start_time'] }} EAT</td><td>{{ b['status'] }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+  <div class="stats stats-wide">
+    {% for key, value in counts.items() %}
+      <div class="stat"><strong>{{ value }}</strong><span>{{ key|replace('_',' ')|capitalize }}</span></div>
+    {% endfor %}
+  </div>
+  <section class="dash-section">
+    <h2>Reported profiles</h2>
+    <div class="panel table-scroll">
+      <table>
+        <thead><tr><th>Professional</th><th>Report</th><th>Reporter</th><th>Status</th><th>Review</th></tr></thead>
+        <tbody>
+          {% for r in reports %}
+          <tr>
+            <td>{{ r['display_name'] }}</td>
+            <td>{{ r['reason'] }}</td>
+            <td>{{ r['reporter_email'] }}</td>
+            <td>{{ r['status'] }}</td>
+            <td>{% if r['status']=='open' %}
+              <form method="post" action="{{ url_for('admin_review_report', rid=r['id']) }}">
+                <input type="hidden" name="_csrf" value="{{ csrf }}">
+                <button class="tiny-btn" type="submit">Mark reviewed</button>
+              </form>
+              {% else %}Reviewed{% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5">No reports received.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="dash-section">
+    <h2>Newest professionals</h2>
+    <div class="panel table-scroll">
+      <table>
+        <thead><tr><th>Professional</th><th>Account email</th><th>Career</th><th>City</th><th>Visibility</th><th>Review</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for p in recent %}
+          <tr>
+            <td>{{ p['display_name'] }}</td>
+            <td>{{ p['email'] }}</td>
+            <td>{{ p['profession'] }}</td>
+            <td>{{ p['city'] }}</td>
+            <td>{{ 'Suspended' if p['suspended'] else 'Listed' }}</td>
+            <td><form method="post" action="{{ url_for('admin_review_provider', pid=p['id']) }}">
+              <input type="hidden" name="_csrf" value="{{ csrf }}">
+              <button class="tiny-btn" type="submit">{{ 'Unmark reviewed' if p['profile_reviewed'] else 'Mark reviewed' }}</button></form></td>
+            <td><form method="post" action="{{ url_for('admin_toggle_provider', pid=p['id']) }}">
+              <input type="hidden" name="_csrf" value="{{ csrf }}">
+              <button class="tiny-btn" type="submit">{{ 'Restore' if p['suspended'] else 'Suspend' }}</button>
+            </form></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7">No professionals registered yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dash-section">
+    <h2>Account deletion requests</h2>
+    <p>These requests need individual handling. Acknowledging a request is NOT deleting data.</p>
+    <div class="panel table-scroll"><table>
+      <thead><tr><th>Account</th><th>Requested</th><th>Explanation</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      {% for r in privacy_requests %}
+        <tr><td>{{ r['name'] }}<div class="subcell">{{ r['email'] }}</div></td>
+        <td>{{ r['created_at'] }} UTC</td><td>{{ r['details'] }}</td><td>{{ r['status'] }}</td>
+        <td>{% if r['status']=='open' %}
+          <form method="post" action="{{ url_for('admin_acknowledge_privacy', rid=r['id']) }}">
+            <input type="hidden" name="_csrf" value="{{ csrf }}">
+            <button class="tiny-btn">Acknowledge only</button></form>
+          {% else %}Acknowledged; action still required{% endif %}</td></tr>
+      {% else %}<tr><td colspan="5">No requests.</td></tr>{% endfor %}
+      </tbody></table></div>
+  </section>
+</section>
+{% endblock %}

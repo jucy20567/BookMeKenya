@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}{{ 'Verify email' if kind=='verify' else 'Change password' }}{% endblock %}
+{% block content %}<section class="shell auth-section"><div class="panel auth-panel">
+<h1>{{ 'Confirm your email address' if kind=='verify' else 'Set a new password' }}</h1>
+<form method="post" class="stack"><input type="hidden" name="_csrf" value="{{ csrf }}">
+{% if kind == 'reset' %}<label>New password<input type="password" name="password" minlength="10" maxlength="128" required autocomplete="new-password"></label>{% endif %}
+<button class="btn btn-dark">{{ 'Verify my email' if kind=='verify' else 'Save new password' }} →</button></form>
+<p class="fineprint">Links expire and can only be used once. If this link has expired, request another.</p></div></section>{% endblock %}

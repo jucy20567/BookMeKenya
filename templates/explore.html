@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Explore professionals{% endblock %}
+{% block content %}<section class="shell section"><div class="page-header"><span class="eyebrow dark">THE MARKETPLACE</span><h1>Find your person.</h1><p>Search by name, profession, skills or city. All careers are welcome.</p></div>
+<form class="filter-panel" method="get"><div><label for="q">Profession or service</label><input id="q" name="q" value="{{ q }}" placeholder="DJ, math tutor, street vendor..." ></div><div><label for="city">City or area</label><input id="city" name="city" value="{{ city }}" placeholder="Nairobi, Thika, Kisumu..."></div><button class="btn btn-dark">Search</button></form>
+{% if pros %}<p class="result-count">{{ pros|length }} matching professional{{ '' if pros|length == 1 else 's' }}</p><div class="cards">{% for p in pros %}{% include '_pro_card.html' %}{% endfor %}</div>
+{% else %}<div class="empty"><div class="empty-icon">🔎</div><h3>No matches yet</h3><p>Try a different search or invite someone with that career to join Book Me Kenya.</p><a href="{{ url_for('explore') }}" class="btn btn-dark">Clear search</a></div>{% endif %}
+</section>{% endblock %}

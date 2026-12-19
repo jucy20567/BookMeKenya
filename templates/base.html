@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Book local talent, professionals and services across Kenya.">
+<title>{% block title %}Book Me Kenya{% endblock %} · Book Me Kenya</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="shell nav">
+<a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">B<span>↗</span></span> BookMe<span class="accent">Kenya</span></a>
+<nav aria-label="Main navigation" class="nav-links">
+<a href="{{ url_for('explore') }}">Explore talent</a>
+{% if me %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('account_security') }}">Account</a>
+{% if me['is_admin'] %}<a href="{{ url_for('admin') }}">Admin</a><a href="{{ url_for('stk_sandbox.panel') }}">M-Pesa Test</a>{% endif %}
+<form method="post" action="{{ url_for('logout') }}" class="inline-form"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="link-btn" type="submit">Sign out</button></form>
+{% else %}<a href="{{ url_for('login') }}">Sign in</a><a class="nav-cta" href="{{ url_for('signup', as_pro=1) }}">List your talent</a>{% endif %}
+</nav></div></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}
+<section class="shell messages" aria-live="polite">
+{% for category,msg in messages %}<div class="alert alert-{{ category }}">{{ msg }}</div>{% endfor %}
+</section>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="shell footer-inner"><div><strong>BookMeKenya</strong> <span class="soft">🇰🇪 Find talent. Make it happen.</span></div><div class="soft">© {{ year }} · Appointments in Kenya time (EAT) · <a href="{{ url_for('privacy_page') }}">Privacy</a> · <a href="{{ url_for('terms_page') }}">Terms</a></div></div></footer>
+{% block scripts %}{% endblock %}
+</body></html>

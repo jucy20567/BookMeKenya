@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+*.db
+*.db-*
+*.sqlite3
+.bookme_secret
+.env
+.git
+.gitignore
+README.md
+tests

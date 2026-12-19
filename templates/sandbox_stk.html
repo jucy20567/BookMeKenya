@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Daraja sandbox STK tests{% endblock %}
+{% block content %}
+<section class="shell section">
+  <div class="page-header">
+    <span class="eyebrow dark">ADMIN ONLY · SAFARICOM SANDBOX</span>
+    <h1>M-Pesa STK Push test lab</h1>
+    <p>This page sends <strong>test</strong> requests to Safaricom's SANDBOX environment only.
+      It never charges real money, modifies bookings, or marks any customer as paid.</p>
+  </div>
+  <div class="panel" style="padding:24px;max-width:740px">
+    {% if not configured %}
+    <p class="error"><strong>Setup incomplete:</strong> {{ config_error }}</p>
+    <p>Follow <code>MPESA_STK_SANDBOX_START_HERE.md</code> in your project folder.
+      You need sandbox credentials, a passkey, a shortcode, and a public HTTPS callback URL.</p>
+    {% else %}
+    <h2>Start a sandbox prompt</h2>
+    <p><strong>Amount: KSh {{ test_amount }}</strong> (test only). Use the test handset that
+      Safaricom provides, not an unsuspecting person's real number.</p>
+    <form method="post" action="{{ url_for('stk_sandbox.start') }}" class="stack">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <label>Sandbox test phone number
+        <input type="tel" name="phone" placeholder="254708374149" autocomplete="off" required>
+      </label>
+      <button class="btn btn-dark">Send SANDBOX STK request</button>
+    </form>
+    {% endif %}
+  </div>
+  <section class="dash-section">
+    <h2>Recent sandbox requests</h2>
+    <p class="muted">"Accepted" means Safaricom received a request, NOT that a payment completed.
+      Callback reports are unverified; use Query to examine the sandbox's reported result.</p>
+    {% if attempts %}
+    <div class="panel table-scroll"><table>
+      <thead><tr><th>Test</th><th>Phone</th><th>Status</th><th>API results</th><th>Action</th></tr></thead>
+      <tbody>{% for row in attempts %}
+        <tr><td>#{{ row['id'] }} · KSh {{ row['amount_kes'] }} sandbox</td>
+          <td>••••{{ row['phone_last4'] }}</td>
+          <td>{{ row['state'].replace('_', ' ')|capitalize }}</td>
+          <td>Request: {{ row['last_provider_code'] or '–' }}<br>
+            Callback: {{ row['callback_result_code'] or '–' }}<br>
+            Query: {{ row['query_result_code'] or '–' }}</td>
+          <td>{% if row['checkout_id'] %}
+            <form method="post" action="{{ url_for('stk_sandbox.check', test_id=row['id']) }}">
+              <input type="hidden" name="_csrf" value="{{ csrf }}">
+              <button class="tiny-btn">Query sandbox result</button>
+            </form>
+          {% else %}–{% endif %}</td></tr>
+      {% endfor %}</tbody></table></div>
+    {% else %}<div class="empty">No sandbox tests recorded yet.</div>{% endif %}
+  </section>
+</section>
+{% endblock %}

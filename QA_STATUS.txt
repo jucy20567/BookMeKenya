@@ -1,0 +1,18 @@
+BOOK ME KENYA v1.3 - QUALITY ASSURANCE RESULTS
+PASS: Python syntax compiles (app.py and sandbox checker).
+PASS: Jinja templates parse.
+PASS: Simulated v1.2 -> v1.3 SQLite migration preserves user rows and bookings.
+PASS: Notification queue respects email opt-in at creation.
+PASS: Single-use appointment reminders avoid duplicates in database smoke test.
+PASS: Deletion-request table works in database smoke test.
+
+NOT RUN HERE: Flask HTTP integration test suite, because Flask could not
+be installed in this environment (network unavailable). Run the included
+RUN_TESTS_WINDOWS.bat on your Windows machine.
+
+NOT TESTED: SMTP email delivery (no real credentials); Safaricom OAuth
+sandbox (no credentials); any real payment (not implemented).
+
+NOT PRODUCTION READY: privacy notice/terms drafts, deletion fulfillment,
+real payment flow, verification, abuse/fraud risk, hosted scheduling and
+recovery operations require further work. Do not process real money or data.

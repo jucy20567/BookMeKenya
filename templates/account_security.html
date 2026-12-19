@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% block title %}Account security{% endblock %}
+{% block content %}<section class="shell auth-section"><div class="panel auth-panel"><span class="eyebrow dark">ACCOUNT SECURITY</span>
+<h1>Your email status</h1><p>Signed in as <strong>{{ me['email'] }}</strong></p>
+{% if me['email_verified'] %}<p>✅ Email verified</p>
+<a class="btn btn-dark" href="{{ url_for('dashboard') }}">Go to dashboard →</a>
+{% else %}<p>⚠ Email not verified. You can sign in, but you must verify the address before booking or listing services.</p>
+<p>In local testing, the verification link is printed in the terminal running Flask. For real delivery, configure SMTP.</p>
+<form method="post" action="{{ url_for('resend_verification') }}"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn btn-dark" type="submit">Send another verification link</button></form>
+{% endif %}<hr style="margin:24px 0;border:0;border-top:1px solid #e2e5ea">
+<h2>Booking email alerts</h2>
+<p>In-app notifications always appear in your dashboard. If an email sender is configured, you can also receive booking changes and appointment reminders by email.</p>
+<form method="post" action="{{ url_for('account_notifications') }}">
+<input type="hidden" name="_csrf" value="{{ csrf }}">
+<label style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+<input type="checkbox" name="email_bookings" {% if me['email_bookings'] %}checked{% endif %}>
+<span>Email me about bookings</span></label>
+<button class="btn btn-dark" type="submit">Save preference</button>
+</form>
+<hr style="margin:24px 0;border:0;border-top:1px solid #e2e5ea">
+<h2>Your data</h2>
+<p>Download a JSON copy of the profile and booking information associated with your account. Keep it private.</p>
+<a class="btn btn-outline" href="{{ url_for('privacy_export') }}">Download my data</a>
+<h3>Request account deletion</h3>
+<p>This sends a request to the administrator. It does <strong>not</strong> delete your account or cancel existing bookings automatically.</p>
+<form method="post" action="{{ url_for('privacy_delete_request') }}">
+<input type="hidden" name="_csrf" value="{{ csrf }}">
+<label for="details">Optional explanation</label>
+<textarea id="details" name="details" rows="3" maxlength="300" style="width:100%"></textarea>
+<button class="btn btn-outline" type="submit">Submit deletion request</button>
+</form>
+</div></section>{% endblock %}

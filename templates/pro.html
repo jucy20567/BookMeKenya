@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block title %}{{ p['display_name'] }}{% endblock %}
+{% block content %}<div class="shell section"><a class="back" href="{{ url_for('explore') }}">← All professionals</a><div class="profile-layout"><section class="profile-intro panel"><div class="avatar avatar-xl">{{ p['display_name'][:1]|upper }}</div><span class="eyebrow dark">MEET THE PROFESSIONAL</span><h1>{{ p['display_name'] }}</h1>{% if p['profile_reviewed'] %}<p class="muted">✓ Profile reviewed by Book Me Kenya · Identity not verified</p>{% endif %}<div class="profile-meta"><span class="pill">{{ p['profession'] }}</span><span>📍 {{ p['city'] }}</span></div><p>{{ p['bio'] or 'This professional is now accepting bookings.' }}</p><div class="line"></div><h3>Availability</h3><p>{{ p['day_start'] }}–{{ p['day_end'] }} EAT</p><p class="muted">{% for val,name in days_list %}{% if val in p['workdays'].split(',') %}{{ name[:3] }} {% endif %}{% endfor %}</p>
+{% if p['show_phone'] and p['phone'] %}<a class="btn btn-outline" rel="noopener noreferrer" target="_blank" href="https://wa.me/{{ (('254' + p['phone'][1:]) if p['phone'].startswith('0') else p['phone'][1:]) }}">Contact on WhatsApp ↗</a>{% endif %}
+</section><section><div class="section-head"><h2>Bookable offerings</h2><span class="muted">Prices in KSh</span></div>
+{% if offers %}{% for o in offers %}<div class="offer-card panel"><div><h3>{{ o['title'] }}</h3><p>{{ o['details'] or 'Book a session with this professional.' }}</p><span class="muted">⏱ {{ o['duration_min'] }} minutes · {{ o['booking_mode'] }}</span></div><div class="offer-right"><b>KSh {{ '{:,}'.format(o['price_kes']) }}</b><a class="btn btn-dark" href="{{ url_for('book', oid=o['id']) }}">Book now →</a></div></div>{% endfor %}{% else %}<div class="empty">No active offers yet.</div>{% endif %}
+</section></div>
+{% if me and me['id'] != p['user_id'] %}
+<section class="panel" style="margin-top:25px;padding:22px">
+  <h3>Report an issue with this profile</h3>
+  <p class="muted">If a profile seems misleading or unsafe, explain the problem. Reports are visible only to administrators.</p>
+  <form class="stack" method="post" action="{{ url_for('report_profile', pid=p['id']) }}">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <textarea name="reason" minlength="10" maxlength="500" rows="3" required placeholder="Describe the issue (minimum 10 characters)"></textarea>
+    <button class="tiny-btn" type="submit">Submit report</button>
+  </form>
+</section>
+{% endif %}
+</div>{% endblock %}

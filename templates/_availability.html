@@ -1,0 +1,42 @@
+<section class="dash-section">
+  <div class="section-head">
+    <h2>Time off & unavailable dates</h2>
+    <a class="text-link" href="{{ url_for('export_bookings') }}">Download my bookings (CSV) ↗</a>
+  </div>
+  <div class="panel" style="padding:24px">
+    <p class="muted">Block a whole day when you're unavailable. Days that already have pending or confirmed bookings must be cleared first.</p>
+    <form method="post" action="{{ url_for('block_day') }}" class="stack">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <div class="two-cols">
+        <label>Day you are off
+          <input type="date" name="blocked_date" min="{{ today }}" max="{{ last_day }}" required>
+        </label>
+        <label>Reason (optional)
+          <input name="note" type="text" maxlength="100" placeholder="e.g. performance, holiday, away">
+        </label>
+      </div>
+      <button class="btn btn-dark" type="submit">Block this date</button>
+    </form>
+    {% if blocked_dates %}
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Reason</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for d in blocked_dates %}
+          <tr>
+            <td>{{ d['blocked_date'] }}</td>
+            <td>{{ d['note'] or 'Unavailable' }}</td>
+            <td>
+              <form method="post" action="{{ url_for('unblock_day', blocked_id=d['id']) }}">
+                <input type="hidden" name="_csrf" value="{{ csrf }}">
+                <button class="tiny-btn" type="submit">Allow bookings</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</section>
